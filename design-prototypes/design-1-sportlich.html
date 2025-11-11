@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design 1: Sportlich & Dynamisch - Soccer Center Bonn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #F5F5F5;
+      color: #0A1929;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, #0A1929 0%, #1A2332 100%);
+      border-bottom: 3px solid #00D084;
+      box-shadow: 0 4px 20px rgba(0, 208, 132, 0.15);
+      padding: 1.5rem 2rem;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #00D084;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: #00D084;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-item {
+      background: transparent;
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-item.active {
+      border-bottom-color: #00D084;
+      color: #00D084;
+    }
+
+    .nav-item:hover {
+      border-bottom-color: #00E5FF;
+      transform: translateY(-2px);
+    }
+
+    .user-badge {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .container {
+      background: white;
+      border-radius: 0 0 12px 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Date Navigator */
+    .date-navigator {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .date-button {
+      background: linear-gradient(135deg, #00D084 0%, #00C853 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 208, 132, 0.25);
+      transition: all 0.2s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .date-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 208, 132, 0.35);
+    }
+
+    .date-display {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0A1929;
+      padding: 0.75rem 2rem;
+      background: #F5F5F5;
+      border-radius: 8px;
+      border: 2px solid #00D084;
+      min-width: 250px;
+      text-align: center;
+    }
+
+    /* Filter Buttons */
+    .filter-group {
+      display: flex;
+      gap: 0.75rem;
+      background: #F5F5F5;
+      padding: 0.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .filter-button {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      color: #0A1929;
+      transition: all 0.2s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .filter-button.active {
+      background: linear-gradient(135deg, #00D084 0%, #00C853 100%);
+      color: white;
+      border-color: #00D084;
+      box-shadow: 0 4px 12px rgba(0, 208, 132, 0.3);
+    }
+
+    .filter-button:hover:not(.active) {
+      border-color: #00D084;
+      transform: translateY(-2px);
+    }
+
+    /* Title */
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #0A1929;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* Time Grid */
+    .time-grid {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: linear-gradient(180deg, #0A1929 0%, #1A2332 100%);
+      color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 3px solid #00D084;
+    }
+
+    td {
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid #E0E0E0;
+    }
+
+    td.time-slot {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: #0A1929;
+      background: #F5F5F5;
+    }
+
+    .slot-available {
+      background: linear-gradient(135deg, #00D084 0%, #00C853 100%);
+      color: white;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      padding: 1rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .slot-available:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(0, 208, 132, 0.4);
+    }
+
+    .slot-booked {
+      background: #FF1744;
+      color: white;
+      font-weight: 600;
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .slot-price {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    /* Booking Form */
+    .booking-form {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      border-top: 4px solid #00D084;
+    }
+
+    .form-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0A1929;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-input, .form-select {
+      background: #F5F5F5;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
+      font-size: 1rem;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .form-input:focus, .form-select:focus {
+      background: white;
+      border-color: #00D084;
+      box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.1);
+      outline: none;
+    }
+
+    .info-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      justify-content: center;
+    }
+
+    .info-button {
+      background: #F5F5F5;
+      border: 2px solid #E0E0E0;
+      border-radius: 8px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .info-button:hover {
+      border-color: #00D084;
+      background: white;
+    }
+
+    .submit-button {
+      background: linear-gradient(135deg, #00D084 0%, #00C853 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 1rem 2rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 208, 132, 0.3);
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 208, 132, 0.4);
+    }
+
+    /* Design Label */
+    .design-label {
+      background: linear-gradient(135deg, #00D084 0%, #00C853 100%);
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: -20px -20px 20px -20px;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 4px 20px rgba(0, 208, 132, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="design-label">
+    DESIGN 1: SPORTLICH & DYNAMISCH
+  </div>
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="2"/>
+          <path d="M12 2 L14 8 L20 8 L15 12 L17 18 L12 14 L7 18 L9 12 L4 8 L10 8 Z" fill="white"/>
+        </svg>
+      </div>
+      SOCCER CENTER BONN
+    </div>
+    <div class="nav">
+      <button class="nav-item active">Planer</button>
+      <button class="nav-item">Nutzerkonto</button>
+      <button class="nav-item">Buchungsübersicht</button>
+    </div>
+    <div class="user-badge">test@test.de</div>
+  </div>
+
+  <div class="container">
+    <div class="date-navigator">
+      <button class="date-button">&lt;</button>
+      <div class="date-display">Donnerstag, 9. Oktober 2025</div>
+      <button class="date-button">&gt;</button>
+      <button class="date-button">HEUTE</button>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-button active">Alle Plätze</button>
+      <button class="filter-button">Fußball</button>
+      <button class="filter-button">Beach</button>
+    </div>
+
+    <h2 class="section-title">Platzbelegung: Donnerstag 9. Oktober 2025 (KW 41)</h2>
+
+    <div class="time-grid">
+      <table>
+        <thead>
+          <tr>
+            <th>Zeit</th>
+            <th>Soccer 1</th>
+            <th>Soccer 2</th>
+            <th>Soccer 3</th>
+            <th>Beach 1</th>
+            <th>Beach 2</th>
+            <th>Beach 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-slot">21:00</td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><div class="slot-booked">GEBUCHT</div></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+          </tr>
+          <tr>
+            <td class="time-slot">21:30</td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><div class="slot-booked">GEBUCHT</div></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+          </tr>
+          <tr>
+            <td class="time-slot">22:00</td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><div class="slot-booked">GEBUCHT</div></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="booking-form">
+      <h3 class="form-title">RESERVIERUNG</h3>
+      <div class="form-grid">
+        <select class="form-select">
+          <option>Soccer 1</option>
+          <option>Soccer 2</option>
+          <option>Soccer 3</option>
+          <option>Beach 1</option>
+          <option>Beach 2</option>
+          <option>Beach 3</option>
+        </select>
+        <select class="form-select">
+          <option>23:00</option>
+          <option>23:30</option>
+        </select>
+        <select class="form-select">
+          <option>1.0 Stunde</option>
+          <option>1.5 Stunden</option>
+          <option>2.0 Stunden</option>
+        </select>
+      </div>
+      <input type="text" class="form-input" value="für: test@test.de" readonly style="margin-bottom: 1.5rem;">
+      <div class="info-buttons">
+        <button class="info-button">Zeiten und Preise</button>
+        <button class="info-button">Kinder-Geburtstag</button>
+      </div>
+      <button class="submit-button">Jetzt Reservieren</button>
+    </div>
+  </div>
+</body>
+</html>

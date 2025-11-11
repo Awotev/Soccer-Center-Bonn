@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design 2: Futuristisch & Tech - Soccer Center Bonn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fira Code', monospace;
+      background: #050505;
+      color: #FFFFFF;
+      padding: 20px;
+    }
+
+    /* Scanline Effect */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 240, 255, 0.03) 2px,
+        rgba(0, 240, 255, 0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Header */
+    .header {
+      background: #0D0D0D;
+      border: 2px solid #00F0FF;
+      border-bottom: 2px solid #00F0FF;
+      box-shadow:
+        0 0 20px rgba(0, 240, 255, 0.3),
+        0 4px 30px rgba(0, 0, 0, 0.8);
+      padding: 1.5rem 2rem;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: #00F0FF;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow:
+        0 0 10px rgba(0, 240, 255, 0.8),
+        0 0 20px rgba(0, 240, 255, 0.5),
+        0 0 30px rgba(0, 240, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-bracket {
+      color: #A855F7;
+      font-size: 2rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-item {
+      background: transparent;
+      color: #FFFFFF;
+      border: 2px solid #333;
+      border-radius: 4px;
+      padding: 0.75rem 1.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .nav-item.active {
+      border-color: #00F0FF;
+      color: #00F0FF;
+      box-shadow:
+        0 0 10px rgba(0, 240, 255, 0.5),
+        inset 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+
+    .nav-item:hover {
+      border-color: #A855F7;
+    }
+
+    .user-badge {
+      background: rgba(0, 240, 255, 0.1);
+      color: #00F0FF;
+      padding: 0.5rem 1rem;
+      border: 1px solid #00F0FF;
+      border-radius: 4px;
+      font-weight: 600;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Main Content */
+    .container {
+      background: linear-gradient(180deg, #0D0D0D 0%, #1A1A1A 100%);
+      border: 2px solid #00F0FF;
+      border-radius: 0 0 8px 8px;
+      padding: 2rem;
+      box-shadow:
+        0 0 30px rgba(0, 240, 255, 0.3),
+        0 8px 40px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    /* Corner Brackets */
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 30px;
+      height: 30px;
+      border-top: 3px solid #A855F7;
+      border-left: 3px solid #A855F7;
+    }
+
+    .container::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 30px;
+      height: 30px;
+      border-bottom: 3px solid #A855F7;
+      border-right: 3px solid #A855F7;
+    }
+
+    /* Date Navigator */
+    .date-navigator {
+      background: linear-gradient(180deg, #0D0D0D 0%, #1A1A1A 100%);
+      border: 2px solid #00F0FF;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow:
+        0 0 20px rgba(0, 240, 255, 0.3),
+        inset 0 0 30px rgba(0, 240, 255, 0.05);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .date-button {
+      background: linear-gradient(135deg, #00F0FF 0%, #A855F7 100%);
+      color: #0D0D0D;
+      border: none;
+      border-radius: 4px;
+      padding: 0.75rem 1.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      box-shadow:
+        0 0 15px rgba(0, 240, 255, 0.5),
+        0 4px 15px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .date-button:hover {
+      box-shadow:
+        0 0 25px rgba(0, 240, 255, 0.8),
+        0 4px 20px rgba(0, 0, 0, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .date-display {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #00F0FF;
+      padding: 0.75rem 2rem;
+      background: #0D0D0D;
+      border: 2px solid #00F0FF;
+      border-radius: 4px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+      box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.1);
+      min-width: 300px;
+      text-align: center;
+    }
+
+    /* Filter Buttons */
+    .filter-group {
+      display: flex;
+      gap: 1rem;
+      background: #0D0D0D;
+      padding: 0.75rem;
+      border: 2px solid #1A1A1A;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .filter-button {
+      background: #1A1A1A;
+      border: 2px solid #333;
+      border-radius: 4px;
+      padding: 0.875rem 1.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .filter-button.active {
+      background: linear-gradient(135deg, #00F0FF 0%, #A855F7 100%);
+      border-color: #00F0FF;
+      color: #0D0D0D;
+      box-shadow:
+        0 0 20px rgba(0, 240, 255, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .filter-button:hover:not(.active) {
+      border-color: #00F0FF;
+    }
+
+    /* Title */
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #00F0FF;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
+    }
+
+    .section-title::before {
+      content: '>> ';
+      color: #A855F7;
+    }
+
+    .section-title::after {
+      content: ' [KW_41]';
+      color: #A855F7;
+      font-size: 0.8rem;
+    }
+
+    /* Time Grid */
+    .time-grid {
+      background: #0D0D0D;
+      border: 2px solid #00F0FF;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow:
+        0 0 30px rgba(0, 240, 255, 0.3),
+        0 8px 40px rgba(0, 0, 0, 0.8);
+      margin-bottom: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: linear-gradient(180deg, #1A1A1A 0%, #0D0D0D 100%);
+      color: #00F0FF;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 2px solid #00F0FF;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+    }
+
+    td {
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid #333;
+    }
+
+    td.time-slot {
+      font-family: 'Fira Code', monospace;
+      font-weight: 600;
+      color: #00F0FF;
+      background: #1A1A1A;
+      text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+    }
+
+    .slot-available {
+      background: linear-gradient(135deg, #39FF14 0%, #00FF88 100%);
+      color: #0D0D0D;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      padding: 1rem;
+      border-radius: 4px;
+      transition: all 0.3s;
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2);
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .slot-available:hover {
+      box-shadow:
+        0 0 25px rgba(57, 255, 20, 0.8),
+        inset 0 0 30px rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .slot-booked {
+      background: #FF073A;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      padding: 1rem;
+      border-radius: 4px;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .slot-price {
+      font-size: 1.125rem;
+      font-weight: 900;
+      text-shadow: 0 0 10px currentColor;
+    }
+
+    /* Booking Form */
+    .booking-form {
+      background: linear-gradient(180deg, #0D0D0D 0%, #1A1A1A 100%);
+      border: 2px solid #00F0FF;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow:
+        0 0 30px rgba(0, 240, 255, 0.3),
+        inset 0 0 50px rgba(0, 240, 255, 0.05);
+      position: relative;
+    }
+
+    .booking-form::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #00F0FF, #A855F7, #FF006E);
+      animation: glitch-line 3s infinite;
+    }
+
+    @keyframes glitch-line {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .form-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #00F0FF;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
+    }
+
+    .form-title::before {
+      content: '╔═══ ';
+      color: #A855F7;
+    }
+
+    .form-title::after {
+      content: ' ═══╗';
+      color: #A855F7;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: #00F0FF;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.75rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .form-input, .form-select {
+      background: #1A1A1A;
+      border: 2px solid #333;
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      color: #FFFFFF;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .form-input:focus, .form-select:focus {
+      background: #0D0D0D;
+      border-color: #00F0FF;
+      box-shadow:
+        0 0 15px rgba(0, 240, 255, 0.5),
+        inset 0 0 10px rgba(0, 240, 255, 0.1);
+      outline: none;
+    }
+
+    .info-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      justify-content: center;
+    }
+
+    .info-button {
+      background: #1A1A1A;
+      border: 2px solid #333;
+      border-radius: 4px;
+      padding: 0.75rem 1.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .info-button:hover {
+      border-color: #00F0FF;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+    }
+
+    .submit-button {
+      background: linear-gradient(135deg, #00F0FF 0%, #A855F7 100%);
+      color: #0D0D0D;
+      border: none;
+      border-radius: 4px;
+      padding: 1rem 2.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow:
+        0 0 25px rgba(0, 240, 255, 0.6),
+        0 4px 20px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      box-shadow:
+        0 0 40px rgba(0, 240, 255, 1),
+        0 6px 30px rgba(0, 0, 0, 0.7);
+      transform: translateY(-3px);
+    }
+
+    .submit-button::before {
+      content: '>>> ';
+    }
+
+    .submit-button::after {
+      content: ' <<<';
+    }
+
+    /* Design Label */
+    .design-label {
+      background: linear-gradient(135deg, #00F0FF 0%, #A855F7 100%);
+      color: #0D0D0D;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin: -20px -20px 20px -20px;
+      border-radius: 8px 8px 0 0;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="design-label">
+    ╔══ DESIGN 2: FUTURISTISCH & TECH ══╗
+  </div>
+
+  <div class="header">
+    <div class="logo">
+      <span class="logo-bracket">║</span>
+      SOCCER CENTER BONN
+      <span class="logo-bracket">║</span>
+    </div>
+    <div class="nav">
+      <button class="nav-item active">PLANER</button>
+      <button class="nav-item">USER</button>
+      <button class="nav-item">BOOKINGS</button>
+    </div>
+    <div class="user-badge">test@test.de</div>
+  </div>
+
+  <div class="container">
+    <div class="date-navigator">
+      <button class="date-button">&lt;&lt;&lt;</button>
+      <div class="date-display">══ 2025-10-09 ══</div>
+      <button class="date-button">&gt;&gt;&gt;</button>
+      <button class="date-button">JETZT</button>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-button active">ALL_PADS</button>
+      <button class="filter-button">FUSSBALL</button>
+      <button class="filter-button">BEACH</button>
+    </div>
+
+    <h2 class="section-title">SLOT_STATUS: THU 09.10.2025</h2>
+
+    <div class="time-grid">
+      <table>
+        <thead>
+          <tr>
+            <th>TIME</th>
+            <th>SOCR_01</th>
+            <th>SOCR_02</th>
+            <th>SOCR_03</th>
+            <th>BECH_01</th>
+            <th>BECH_02</th>
+            <th>BECH_03</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-slot">21:00</td>
+            <td><button class="slot-available"><span class="slot-price">34€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34€</span></button></td>
+            <td><div class="slot-booked">[BUSY]</div></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+          </tr>
+          <tr>
+            <td class="time-slot">21:30</td>
+            <td><button class="slot-available"><span class="slot-price">34€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34€</span></button></td>
+            <td><div class="slot-booked">[BUSY]</div></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+          </tr>
+          <tr>
+            <td class="time-slot">22:00</td>
+            <td><button class="slot-available"><span class="slot-price">34€</span></button></td>
+            <td><div class="slot-booked">[BUSY]</div></td>
+            <td><button class="slot-available"><span class="slot-price">34€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10€</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="booking-form">
+      <h3 class="form-title">RESERVATION_MODULE</h3>
+      <div class="form-grid">
+        <div>
+          <label class="form-label">PAD</label>
+          <select class="form-select">
+            <option>SOCR_01</option>
+            <option>SOCR_02</option>
+            <option>SOCR_03</option>
+            <option>BECH_01</option>
+            <option>BECH_02</option>
+            <option>BECH_03</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">FROM</label>
+          <select class="form-select">
+            <option>23:00</option>
+            <option>23:30</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">DUR</label>
+          <select class="form-select">
+            <option>1.0H</option>
+            <option>1.5H</option>
+            <option>2.0H</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" class="form-input" value="USER: test@test.de" readonly style="margin-bottom: 1.5rem;">
+      <div class="info-buttons">
+        <button class="info-button">PRICING_INFO</button>
+        <button class="info-button">PARTY_PKG</button>
+      </div>
+      <button class="submit-button">BOOK_NOW</button>
+    </div>
+  </div>
+</body>
+</html>

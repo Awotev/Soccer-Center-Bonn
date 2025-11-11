@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design 3: Clean & Professional - Soccer Center Bonn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #F9FAFB;
+      color: #111827;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .header {
+      background: white;
+      border-bottom: 1px solid #E5E7EB;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      padding: 1.25rem 2rem;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 600;
+      color: #111827;
+      font-size: 1.25rem;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+    }
+
+    .nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-item {
+      background: transparent;
+      color: #6B7280;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.75rem 1rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      color: #2563EB;
+    }
+
+    .nav-item.active {
+      color: #2563EB;
+      border-bottom-color: #2563EB;
+    }
+
+    .user-badge {
+      background: #F3F4F6;
+      color: #374151;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .container {
+      background: white;
+      border-radius: 0 0 12px 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    /* Date Navigator */
+    .date-navigator {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .date-button {
+      background: white;
+      color: #6B7280;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      padding: 0.625rem 1.25rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: pointer;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .date-button:hover {
+      background: #F9FAFB;
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    .date-button.today {
+      background: #2563EB;
+      color: white;
+      border-color: #2563EB;
+    }
+
+    .date-button.today:hover {
+      background: #1D4ED8;
+    }
+
+    .date-display {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+      padding: 0.625rem 1.5rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      min-width: 250px;
+      text-align: center;
+    }
+
+    /* Filter Buttons */
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      background: #F9FAFB;
+      padding: 0.375rem;
+      border-radius: 10px;
+      border: 1px solid #E5E7EB;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .filter-button {
+      background: white;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.625rem 1.25rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #6B7280;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .filter-button:hover:not(.active) {
+      background: #F3F4F6;
+      color: #374151;
+    }
+
+    .filter-button.active {
+      background: #2563EB;
+      color: white;
+      border-color: #2563EB;
+      box-shadow: 0 1px 2px 0 rgba(37, 99, 235, 0.2);
+    }
+
+    /* Title */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .section-title::before {
+      content: '• ';
+      color: #2563EB;
+    }
+
+    /* Time Grid */
+    .time-grid {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #F9FAFB;
+      color: #374151;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.875rem;
+      text-align: center;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    td {
+      padding: 0.75rem;
+      text-align: center;
+      border: 1px solid #E5E7EB;
+    }
+
+    td.time-slot {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #6B7280;
+      background: #F9FAFB;
+    }
+
+    .slot-available {
+      background: #10B981;
+      color: white;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      padding: 1rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .slot-available:hover {
+      background: #059669;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+    }
+
+    .slot-booked {
+      background: #FEE2E2;
+      color: #991B1B;
+      font-weight: 500;
+      font-size: 0.875rem;
+      padding: 1rem;
+      border-radius: 6px;
+    }
+
+    .slot-price {
+      font-size: 1rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Booking Form */
+    .booking-form {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #374151;
+      margin-bottom: 0.375rem;
+      display: block;
+    }
+
+    .form-input, .form-select {
+      background: white;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.875rem;
+      color: #111827;
+      transition: all 0.2s;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      outline: none;
+    }
+
+    .info-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .info-button {
+      background: #F3F4F6;
+      color: #6B7280;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 0.625rem 1.25rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-button:hover {
+      background: #E5E7EB;
+      color: #374151;
+    }
+
+    .info-button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .submit-button {
+      background: #2563EB;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.875rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      background: #1D4ED8;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .submit-button:active {
+      background: #1E40AF;
+      transform: translateY(1px);
+    }
+
+    /* Design Label */
+    .design-label {
+      background: #2563EB;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: -20px -20px 20px -20px;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Decorative Elements */
+    .badge {
+      display: inline-block;
+      background: #DBEAFE;
+      color: #1E40AF;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="design-label">
+    Design 3: Clean & Professional <span class="badge">EMPFOHLEN</span>
+  </div>
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+        </svg>
+      </div>
+      Soccer Center Bonn
+    </div>
+    <div class="nav">
+      <button class="nav-item active">Planer</button>
+      <button class="nav-item">Nutzerkonto</button>
+      <button class="nav-item">Buchungsübersicht</button>
+    </div>
+    <div class="user-badge">test@test.de</div>
+  </div>
+
+  <div class="container">
+    <div class="date-navigator">
+      <button class="date-button">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+          <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/>
+        </svg>
+      </button>
+      <div class="date-display">09. Oktober 2025</div>
+      <button class="date-button">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+        </svg>
+      </button>
+      <button class="date-button today">Heute</button>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-button active">Alle Plätze</button>
+      <button class="filter-button">Fußball</button>
+      <button class="filter-button">Beach</button>
+    </div>
+
+    <h2 class="section-title">Platzbelegung: Donnerstag 9. Oktober 2025 (KW 41)</h2>
+
+    <div class="time-grid">
+      <table>
+        <thead>
+          <tr>
+            <th>Zeit</th>
+            <th>Soccer 1</th>
+            <th>Soccer 2</th>
+            <th>Soccer 3</th>
+            <th>Beach 1</th>
+            <th>Beach 2</th>
+            <th>Beach 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-slot">21:00</td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><div class="slot-booked">Gebucht</div></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+          </tr>
+          <tr>
+            <td class="time-slot">21:30</td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><div class="slot-booked">Gebucht</div></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+          </tr>
+          <tr>
+            <td class="time-slot">22:00</td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><div class="slot-booked">Gebucht</div></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+          </tr>
+          <tr>
+            <td class="time-slot">22:30</td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">34 €</span></button></td>
+            <td><div class="slot-booked">Gebucht</div></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+            <td><button class="slot-available"><span class="slot-price">10 €</span></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="booking-form">
+      <h3 class="form-title">Reservierung</h3>
+      <div class="form-grid">
+        <div>
+          <label class="form-label">Platz</label>
+          <select class="form-select">
+            <option>Soccer 1</option>
+            <option>Soccer 2</option>
+            <option>Soccer 3</option>
+            <option>Beach 1</option>
+            <option>Beach 2</option>
+            <option>Beach 3</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Von</label>
+          <select class="form-select">
+            <option>23:00</option>
+            <option>23:30</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Dauer</label>
+          <select class="form-select">
+            <option>1.0 Stunde</option>
+            <option>1.5 Stunden</option>
+            <option>2.0 Stunden</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <label class="form-label">Für</label>
+        <input type="text" class="form-input" value="test@test.de" readonly>
+      </div>
+      <div class="info-buttons">
+        <button class="info-button">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          Zeiten und Preise
+        </button>
+        <button class="info-button">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          Kinder-Geburtstag
+        </button>
+      </div>
+      <button class="submit-button">Jetzt Reservieren</button>
+    </div>
+  </div>
+</body>
+</html>
