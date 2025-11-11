@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_soccer_booking_root"
+              name="Soccer Booking"
+              sequence="10"
+              web_icon="soccer_center_booking,static/description/icon.png"/>
+
+    <!-- Bookings Menu -->
+    <menuitem id="menu_soccer_booking_bookings"
+              name="Bookings"
+              parent="menu_soccer_booking_root"
+              sequence="10"/>
+
+    <menuitem id="menu_soccer_booking_bookings_all"
+              name="All Bookings"
+              parent="menu_soccer_booking_bookings"
+              action="action_booking"
+              sequence="10"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_soccer_booking_configuration"
+              name="Configuration"
+              parent="menu_soccer_booking_root"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_soccer_booking_courts"
+              name="Courts"
+              parent="menu_soccer_booking_configuration"
+              action="action_court"
+              sequence="10"/>
+
+    <menuitem id="menu_soccer_booking_pricing_rules"
+              name="Pricing Rules"
+              parent="menu_soccer_booking_configuration"
+              action="action_pricing_rule"
+              sequence="20"/>
+
+</odoo>

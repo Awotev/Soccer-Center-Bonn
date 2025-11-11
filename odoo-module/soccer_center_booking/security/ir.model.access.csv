@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_soccer_court_user,soccer.court.user,model_soccer_court,group_soccer_booking_user,1,0,0,0
+access_soccer_court_manager,soccer.court.manager,model_soccer_court,group_soccer_booking_manager,1,1,1,1
+access_soccer_court_public,soccer.court.public,model_soccer_court,,1,0,0,0
+access_soccer_booking_user,soccer.booking.user,model_soccer_booking,group_soccer_booking_user,1,1,1,0
+access_soccer_booking_manager,soccer.booking.manager,model_soccer_booking,group_soccer_booking_manager,1,1,1,1
+access_soccer_booking_portal,soccer.booking.portal,model_soccer_booking,group_soccer_booking_portal,1,0,0,0
+access_soccer_pricing_rule_user,soccer.pricing.rule.user,model_soccer_pricing_rule,group_soccer_booking_user,1,0,0,0
+access_soccer_pricing_rule_manager,soccer.pricing.rule.manager,model_soccer_pricing_rule,group_soccer_booking_manager,1,1,1,1
+access_soccer_pricing_rule_public,soccer.pricing.rule.public,model_soccer_pricing_rule,,1,0,0,0

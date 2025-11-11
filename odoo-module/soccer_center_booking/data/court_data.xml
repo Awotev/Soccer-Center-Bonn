@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Soccer Courts -->
+        <record id="court_soccer_1" model="soccer.court">
+            <field name="name">Soccer Court 1</field>
+            <field name="code">SOCCER-1</field>
+            <field name="court_type">soccer</field>
+            <field name="sequence">10</field>
+            <field name="capacity">14</field>
+            <field name="opening_time">10.0</field>
+            <field name="closing_time">23.0</field>
+            <field name="description">Professional indoor soccer court with artificial turf</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="court_soccer_2" model="soccer.court">
+            <field name="name">Soccer Court 2</field>
+            <field name="code">SOCCER-2</field>
+            <field name="court_type">soccer</field>
+            <field name="sequence">20</field>
+            <field name="capacity">14</field>
+            <field name="opening_time">10.0</field>
+            <field name="closing_time">23.0</field>
+            <field name="description">Professional indoor soccer court with artificial turf</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="court_soccer_3" model="soccer.court">
+            <field name="name">Soccer Court 3</field>
+            <field name="code">SOCCER-3</field>
+            <field name="court_type">soccer</field>
+            <field name="sequence">30</field>
+            <field name="capacity">14</field>
+            <field name="opening_time">10.0</field>
+            <field name="closing_time">23.0</field>
+            <field name="description">Professional indoor soccer court with artificial turf</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Beach Courts -->
+        <record id="court_beach_1" model="soccer.court">
+            <field name="name">Beach Court 1</field>
+            <field name="code">BEACH-1</field>
+            <field name="court_type">beach</field>
+            <field name="sequence">40</field>
+            <field name="capacity">12</field>
+            <field name="opening_time">10.0</field>
+            <field name="closing_time">23.0</field>
+            <field name="description">Beach volleyball court with sand surface</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="court_beach_2" model="soccer.court">
+            <field name="name">Beach Court 2</field>
+            <field name="code">BEACH-2</field>
+            <field name="court_type">beach</field>
+            <field name="sequence">50</field>
+            <field name="capacity">12</field>
+            <field name="opening_time">10.0</field>
+            <field name="closing_time">23.0</field>
+            <field name="description">Beach volleyball court with sand surface</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="court_beach_3" model="soccer.court">
+            <field name="name">Beach Court 3</field>
+            <field name="code">BEACH-3</field>
+            <field name="court_type">beach</field>
+            <field name="sequence">60</field>
+            <field name="capacity">12</field>
+            <field name="opening_time">10.0</field>
+            <field name="closing_time">23.0</field>
+            <field name="description">Beach volleyball court with sand surface</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

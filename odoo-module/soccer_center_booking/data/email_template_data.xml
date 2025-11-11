@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Booking Confirmation Email Template -->
+        <record id="email_template_booking_confirmation" model="mail.template">
+            <field name="name">Booking Confirmation</field>
+            <field name="model_id" ref="model_soccer_booking"/>
+            <field name="subject">Booking Confirmation - {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
+            <field name="email_to">{{ object.partner_id.email }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <div style="background-color: #28a745; color: white; padding: 20px; text-align: center;">
+        <h1 style="margin: 0;">✓ Booking Confirmed!</h1>
+    </div>
+
+    <div style="padding: 20px; background-color: #f8f9fa;">
+        <p>Dear {{ object.partner_id.name }},</p>
+
+        <p>Your booking has been confirmed! Here are the details:</p>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Booking Reference:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;">{{ object.name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Court:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;">{{ object.court_id.name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Date &amp; Time:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;">{{ format_datetime(object.start_datetime, dt_format='EEEE, MMMM d, yyyy HH:mm', tz=object.partner_id.tz or 'UTC') }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Duration:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;">{{ object.duration_hours }} hours</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Total Price:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>{{ object.price }} €</strong></td>
+            </tr>
+        </table>
+
+        % if object.is_birthday_package:
+        <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0;">
+            <strong>🎂 Birthday Package</strong><br/>
+            Birthday Child: {{ object.birthday_child_name }}
+            % if object.birthday_child_age:
+            ({{ object.birthday_child_age }} years old)
+            % endif
+        </div>
+        % endif
+
+        % if object.special_requests:
+        <div style="background-color: #d1ecf1; border-left: 4px solid #17a2b8; padding: 15px; margin: 20px 0;">
+            <strong>Special Requests:</strong><br/>
+            {{ object.special_requests }}
+        </div>
+        % endif
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0;">
+            <strong>Important Information:</strong>
+            <ul style="margin: 10px 0;">
+                <li>Please arrive 10 minutes before your booking time</li>
+                <li>Bring appropriate sports shoes</li>
+                <li>Check-in at the reception desk</li>
+            </ul>
+        </div>
+
+        <p style="text-align: center; margin-top: 30px;">
+            <a href="/my/bookings/{{ object.id }}" style="background-color: #007bff; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                View Booking Details
+            </a>
+        </p>
+
+        <p>If you have any questions, please don't hesitate to contact us.</p>
+
+        <p>Best regards,<br/>
+        <strong>Soccer Center Bonn</strong></p>
+    </div>
+
+    <div style="background-color: #343a40; color: white; padding: 15px; text-align: center; font-size: 12px;">
+        <p style="margin: 0;">Soccer Center Bonn - Bonn, Germany</p>
+        <p style="margin: 5px 0;">Email: info@soccer-center-bonn.de | Phone: +49 228 XXXXXX</p>
+    </div>
+</div>
+            </field>
+        </record>
+
+        <!-- Booking Cancellation Email Template -->
+        <record id="email_template_booking_cancellation" model="mail.template">
+            <field name="name">Booking Cancellation</field>
+            <field name="model_id" ref="model_soccer_booking"/>
+            <field name="subject">Booking Cancelled - {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
+            <field name="email_to">{{ object.partner_id.email }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <div style="background-color: #dc3545; color: white; padding: 20px; text-align: center;">
+        <h1 style="margin: 0;">✗ Booking Cancelled</h1>
+    </div>
+
+    <div style="padding: 20px; background-color: #f8f9fa;">
+        <p>Dear {{ object.partner_id.name }},</p>
+
+        <p>Your booking has been cancelled. Here were the details:</p>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Booking Reference:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;">{{ object.name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Court:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;">{{ object.court_id.name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;"><strong>Date &amp; Time:</strong></td>
+                <td style="padding: 10px; background-color: white; border: 1px solid #dee2e6;">{{ format_datetime(object.start_datetime, dt_format='EEEE, MMMM d, yyyy HH:mm', tz=object.partner_id.tz or 'UTC') }}</td>
+            </tr>
+        </table>
+
+        <div style="background-color: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; margin: 20px 0;">
+            <strong>Cancellation Note:</strong><br/>
+            If you have any questions about this cancellation or would like to make a new booking, please contact us.
+        </div>
+
+        <p style="text-align: center; margin-top: 30px;">
+            <a href="/booking" style="background-color: #28a745; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;">
+                Make a New Booking
+            </a>
+        </p>
+
+        <p>Best regards,<br/>
+        <strong>Soccer Center Bonn</strong></p>
+    </div>
+
+    <div style="background-color: #343a40; color: white; padding: 15px; text-align: center; font-size: 12px;">
+        <p style="margin: 0;">Soccer Center Bonn - Bonn, Germany</p>
+        <p style="margin: 5px 0;">Email: info@soccer-center-bonn.de | Phone: +49 228 XXXXXX</p>
+    </div>
+</div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

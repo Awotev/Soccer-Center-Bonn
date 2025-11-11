@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Court Tree View -->
+    <record id="view_court_tree" model="ir.ui.view">
+        <field name="name">soccer.court.tree</field>
+        <field name="model">soccer.court</field>
+        <field name="arch" type="xml">
+            <tree string="Courts">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="court_type"/>
+                <field name="capacity"/>
+                <field name="opening_time" widget="float_time"/>
+                <field name="closing_time" widget="float_time"/>
+                <field name="booking_count"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Court Form View -->
+    <record id="view_court_form" model="ir.ui.view">
+        <field name="name">soccer.court.form</field>
+        <field name="model">soccer.court</field>
+        <field name="arch" type="xml">
+            <form string="Court">
+                <header>
+                    <button name="action_view_bookings" type="object"
+                            string="View Bookings" class="oe_highlight"
+                            attrs="{'invisible': [('booking_count', '=', 0)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_bookings" type="object"
+                                class="oe_stat_button" icon="fa-calendar">
+                            <field name="booking_count" widget="statinfo"
+                                   string="Bookings"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived"
+                            bg_color="bg-danger"
+                            attrs="{'invisible': [('active', '=', True)]}"/>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="e.g., Soccer Court 1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="basic_info">
+                            <field name="code"/>
+                            <field name="court_type"/>
+                            <field name="capacity"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group name="operating_hours">
+                            <field name="opening_time" widget="float_time"/>
+                            <field name="closing_time" widget="float_time"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Court description, features, amenities..."/>
+                        </page>
+                        <page string="Bookings" attrs="{'invisible': [('booking_count', '=', 0)]}">
+                            <field name="booking_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="start_datetime"/>
+                                    <field name="end_datetime"/>
+                                    <field name="duration_hours"/>
+                                    <field name="price"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Court Search View -->
+    <record id="view_court_search" model="ir.ui.view">
+        <field name="name">soccer.court.search</field>
+        <field name="model">soccer.court</field>
+        <field name="arch" type="xml">
+            <search string="Courts">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="court_type"/>
+                <separator/>
+                <filter name="filter_soccer" string="Soccer Courts"
+                        domain="[('court_type', '=', 'soccer')]"/>
+                <filter name="filter_beach" string="Beach Courts"
+                        domain="[('court_type', '=', 'beach')]"/>
+                <separator/>
+                <filter name="filter_active" string="Active"
+                        domain="[('active', '=', True)]"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_court_type" string="Court Type"
+                            context="{'group_by': 'court_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Court Kanban View -->
+    <record id="view_court_kanban" model="ir.ui.view">
+        <field name="name">soccer.court.kanban</field>
+        <field name="model">soccer.court</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="court_type"/>
+                <field name="capacity"/>
+                <field name="booking_count"/>
+                <field name="image"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('soccer.court', 'image', record.id.raw_value)"
+                                     alt="Court" class="o_image_64_cover"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="o_kanban_record_subtitle">
+                                    <field name="code"/> - <field name="court_type"/>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span>Capacity: <field name="capacity"/></span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <span class="badge badge-pill">
+                                            <field name="booking_count"/> Bookings
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Court Action -->
+    <record id="action_court" model="ir.actions.act_window">
+        <field name="name">Courts</field>
+        <field name="res_model">soccer.court</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first court!
+            </p>
+            <p>
+                Define your soccer and beach courts here. You can configure
+                operating hours, capacity, and other details.
+            </p>
+        </field>
+    </record>
+
+</odoo>

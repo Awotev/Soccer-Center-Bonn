@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Soccer Court Pricing Rules -->
+        <record id="pricing_soccer_morning" model="soccer.pricing.rule">
+            <field name="name">Soccer Morning Rate</field>
+            <field name="court_type">soccer</field>
+            <field name="start_time">10.0</field>
+            <field name="end_time">14.0</field>
+            <field name="price_per_hour">22.0</field>
+            <field name="sequence">10</field>
+            <field name="active">True</field>
+            <field name="description">Morning discount rate for soccer courts (10:00-14:00)</field>
+        </record>
+
+        <record id="pricing_soccer_afternoon" model="soccer.pricing.rule">
+            <field name="name">Soccer Afternoon Rate</field>
+            <field name="court_type">soccer</field>
+            <field name="start_time">14.0</field>
+            <field name="end_time">17.0</field>
+            <field name="price_per_hour">30.0</field>
+            <field name="sequence">20</field>
+            <field name="active">True</field>
+            <field name="description">Standard afternoon rate for soccer courts (14:00-17:00)</field>
+        </record>
+
+        <record id="pricing_soccer_evening" model="soccer.pricing.rule">
+            <field name="name">Soccer Evening Rate</field>
+            <field name="court_type">soccer</field>
+            <field name="start_time">17.0</field>
+            <field name="end_time">23.0</field>
+            <field name="price_per_hour">34.0</field>
+            <field name="sequence">30</field>
+            <field name="active">True</field>
+            <field name="description">Premium evening rate for soccer courts (17:00-23:00)</field>
+        </record>
+
+        <!-- Beach Court Pricing Rule -->
+        <record id="pricing_beach_allday" model="soccer.pricing.rule">
+            <field name="name">Beach All-Day Rate</field>
+            <field name="court_type">beach</field>
+            <field name="start_time">10.0</field>
+            <field name="end_time">23.0</field>
+            <field name="price_per_hour">10.0</field>
+            <field name="sequence">40</field>
+            <field name="active">True</field>
+            <field name="description">Flat rate for beach courts all day (10:00-23:00)</field>
+        </record>
+
+    </data>
+</odoo>

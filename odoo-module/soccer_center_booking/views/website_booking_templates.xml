@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main Booking Page -->
+    <template id="booking_page" name="Booking Page">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="s_banner" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 60px 0;">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 text-center text-white">
+                                <h1 class="display-4" style="font-weight: 700;">Book Your Court</h1>
+                                <p class="lead" style="font-size: 1.25rem;">Choose your preferred court and time slot</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pt-5 pb-5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="alert alert-info" role="alert">
+                                    <strong>ℹ️ How to Book:</strong>
+                                    <ol class="mb-0 mt-2">
+                                        <li>Select a court from below</li>
+                                        <li>Choose your preferred date and time</li>
+                                        <li>Confirm your booking</li>
+                                        <li>You'll receive a confirmation email</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Court Cards -->
+                        <div class="row mt-4">
+                            <t t-foreach="courts" t-as="court">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="card h-100 shadow-sm" style="border-radius: 12px; overflow: hidden;">
+                                        <div t-if="court.court_type == 'soccer'"
+                                             style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+                                            <span style="font-size: 64px; color: white;">⚽</span>
+                                        </div>
+                                        <div t-if="court.court_type == 'beach'"
+                                             style="height: 200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center;">
+                                            <span style="font-size: 64px; color: white;">🏐</span>
+                                        </div>
+                                        <div class="card-body">
+                                            <h5 class="card-title" style="font-weight: 600;"><t t-esc="court.name"/></h5>
+                                            <p class="card-text text-muted">
+                                                <small><t t-esc="court.code"/></small><br/>
+                                                <strong>Type:</strong> <t t-esc="court.court_type.title()"/><br/>
+                                                <strong>Capacity:</strong> <t t-esc="court.capacity"/> players<br/>
+                                                <strong>Hours:</strong> <t t-esc="'%02d:00' % int(court.opening_time)"/> - <t t-esc="'%02d:00' % int(court.closing_time)"/>
+                                            </p>
+                                            <t t-if="court.description">
+                                                <p class="card-text"><small><t t-esc="court.description"/></small></p>
+                                            </t>
+                                            <a t-attf-href="/booking/calendar?court_id={{ court.id }}"
+                                               class="btn btn-primary btn-block"
+                                               style="border-radius: 8px; font-weight: 600;">
+                                                Book Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Pricing Information -->
+                        <div class="row mt-5">
+                            <div class="col-lg-12">
+                                <h2 class="text-center mb-4" style="font-weight: 700;">Pricing</h2>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="card shadow-sm" style="border-radius: 12px;">
+                                    <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px 12px 0 0;">
+                                        <h4 class="mb-0" style="font-weight: 600;">⚽ Soccer Courts</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="list-unstyled">
+                                            <li class="mb-3">
+                                                <strong>Morning (10:00-14:00):</strong>
+                                                <span class="float-right text-success" style="font-size: 1.25rem; font-weight: 700;">22€/hour</span>
+                                            </li>
+                                            <li class="mb-3">
+                                                <strong>Afternoon (14:00-17:00):</strong>
+                                                <span class="float-right text-primary" style="font-size: 1.25rem; font-weight: 700;">30€/hour</span>
+                                            </li>
+                                            <li class="mb-3">
+                                                <strong>Evening (17:00-23:00):</strong>
+                                                <span class="float-right text-danger" style="font-size: 1.25rem; font-weight: 700;">34€/hour</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-4">
+                                <div class="card shadow-sm" style="border-radius: 12px;">
+                                    <div class="card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 12px 12px 0 0;">
+                                        <h4 class="mb-0" style="font-weight: 600;">🏐 Beach Courts</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="list-unstyled">
+                                            <li class="mb-3">
+                                                <strong>All Day (10:00-23:00):</strong>
+                                                <span class="float-right text-success" style="font-size: 1.25rem; font-weight: 700;">10€/hour</span>
+                                            </li>
+                                            <li class="text-muted"><small>Flat rate all day long</small></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="row mt-5">
+                            <div class="col-lg-12">
+                                <h2 class="text-center mb-4" style="font-weight: 700;">Why Book With Us?</h2>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6 mb-4 text-center">
+                                <div class="mb-3" style="font-size: 48px;">⚡</div>
+                                <h5 style="font-weight: 600;">Instant Booking</h5>
+                                <p class="text-muted">Real-time availability check</p>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4 text-center">
+                                <div class="mb-3" style="font-size: 48px;">💳</div>
+                                <h5 style="font-weight: 600;">Easy Payment</h5>
+                                <p class="text-muted">Multiple payment options</p>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4 text-center">
+                                <div class="mb-3" style="font-size: 48px;">📧</div>
+                                <h5 style="font-weight: 600;">Confirmation</h5>
+                                <p class="text-muted">Instant email confirmation</p>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4 text-center">
+                                <div class="mb-3" style="font-size: 48px;">🎂</div>
+                                <h5 style="font-weight: 600;">Birthday Packages</h5>
+                                <p class="text-muted">Special celebration services</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- Booking Calendar Page (Simplified) -->
+    <template id="booking_calendar_page" name="Booking Calendar">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="s_banner" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 0;">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 text-center text-white">
+                                <h1 style="font-weight: 700;">Select Date &amp; Time</h1>
+                                <p class="lead">Choose your preferred time slot</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pt-5 pb-5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="alert alert-info" role="alert">
+                                    <strong>ℹ️ Note:</strong> This is a simplified booking interface.
+                                    For the full calendar experience with real-time availability,
+                                    you can integrate with the React frontend or build a custom calendar widget.
+                                </div>
+
+                                <div class="card shadow-sm mt-4" style="border-radius: 12px;">
+                                    <div class="card-body">
+                                        <h4 class="mb-4">Quick Booking Form</h4>
+                                        <form action="/booking/create" method="post">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                            <div class="form-group">
+                                                <label>Select Court:</label>
+                                                <select name="court_id" class="form-control" required="required">
+                                                    <t t-foreach="courts" t-as="court">
+                                                        <option t-att-value="court.id">
+                                                            <t t-esc="court.name"/> - <t t-esc="court.court_type.title()"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Start Date &amp; Time:</label>
+                                                        <input type="datetime-local" name="start_datetime" class="form-control" required="required"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>End Date &amp; Time:</label>
+                                                        <input type="datetime-local" name="end_datetime" class="form-control" required="required"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Number of Players:</label>
+                                                <input type="number" name="number_of_players" class="form-control" value="12" min="1" max="14"/>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Special Requests:</label>
+                                                <textarea name="special_requests" class="form-control" rows="3"></textarea>
+                                            </div>
+
+                                            <button type="submit" class="btn btn-primary btn-lg btn-block" style="border-radius: 8px; font-weight: 600;">
+                                                Create Booking
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

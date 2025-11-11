@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Portal: My Bookings List -->
+    <template id="portal_my_bookings" name="My Bookings">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Bookings</t>
+            </t>
+
+            <t t-if="not bookings">
+                <div class="alert alert-info text-center mt-4" role="alert">
+                    <h4>No bookings found</h4>
+                    <p>You haven't made any bookings yet.</p>
+                    <a href="/booking" class="btn btn-primary mt-3">
+                        <i class="fa fa-plus"/> Make Your First Booking
+                    </a>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="o_portal_docs">
+                    <t t-foreach="bookings" t-as="booking">
+                        <div class="card mb-3 shadow-sm" style="border-radius: 12px;">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h5 class="mb-2" style="font-weight: 600;">
+                                            <t t-esc="booking.name"/> -
+                                            <t t-esc="booking.court_id.name"/>
+                                        </h5>
+                                        <p class="text-muted mb-2">
+                                            <i class="fa fa-calendar"/> <t t-esc="booking.start_datetime.strftime('%A, %B %d, %Y')"/><br/>
+                                            <i class="fa fa-clock-o"/> <t t-esc="booking.start_datetime.strftime('%H:%M')"/> -
+                                            <t t-esc="booking.end_datetime.strftime('%H:%M')"/>
+                                            (<t t-esc="booking.duration_hours"/> hours)<br/>
+                                            <i class="fa fa-users"/> <t t-esc="booking.number_of_players"/> players
+                                        </p>
+                                        <t t-if="booking.is_birthday_package">
+                                            <span class="badge badge-warning">🎂 Birthday Package</span>
+                                        </t>
+                                    </div>
+                                    <div class="col-md-4 text-right">
+                                        <h4 class="mb-2" style="font-weight: 700;">
+                                            <t t-esc="booking.price"/> €
+                                        </h4>
+                                        <t t-if="booking.state == 'draft'">
+                                            <span class="badge badge-secondary">Draft</span>
+                                        </t>
+                                        <t t-elif="booking.state == 'confirmed'">
+                                            <span class="badge badge-success">Confirmed</span>
+                                        </t>
+                                        <t t-elif="booking.state == 'done'">
+                                            <span class="badge badge-info">Completed</span>
+                                        </t>
+                                        <t t-elif="booking.state == 'cancelled'">
+                                            <span class="badge badge-danger">Cancelled</span>
+                                        </t>
+                                        <div class="mt-3">
+                                            <a t-attf-href="/my/bookings/{{ booking.id }}" class="btn btn-primary btn-sm">
+                                                View Details
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Pager -->
+                <div t-if="pager" class="o_portal_pager text-center mt-4">
+                    <t t-call="portal.pager"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Portal: My Booking Detail -->
+    <template id="portal_my_booking_detail" name="My Booking Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="o_portal_fullwidth_alert" groups="base.group_portal">
+                <t t-call="portal.portal_back_in_edit_mode">
+                    <t t-set="backend_url" t-value="'/web#model=soccer.booking&amp;id=%s&amp;view_type=form' % booking.id"/>
+                </t>
+            </t>
+
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-lg-8 offset-lg-2">
+                        <!-- Header Card -->
+                        <div class="card shadow-lg mb-4" style="border-radius: 12px; overflow: hidden;">
+                            <div t-if="booking.state == 'confirmed'"
+                                 class="card-header text-white text-center py-4"
+                                 style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                                <h2 class="mb-0" style="font-weight: 700;">✓ Booking Confirmed</h2>
+                            </div>
+                            <div t-elif="booking.state == 'draft'"
+                                 class="card-header text-white text-center py-4"
+                                 style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">
+                                <h2 class="mb-0" style="font-weight: 700;">📝 Draft Booking</h2>
+                            </div>
+                            <div t-elif="booking.state == 'done'"
+                                 class="card-header text-white text-center py-4"
+                                 style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);">
+                                <h2 class="mb-0" style="font-weight: 700;">✔ Completed</h2>
+                            </div>
+                            <div t-elif="booking.state == 'cancelled'"
+                                 class="card-header text-white text-center py-4"
+                                 style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+                                <h2 class="mb-0" style="font-weight: 700;">✗ Cancelled</h2>
+                            </div>
+
+                            <div class="card-body p-4">
+                                <h4 class="mb-4" style="font-weight: 600;">Booking Details</h4>
+
+                                <table class="table table-borderless">
+                                    <tbody>
+                                        <tr>
+                                            <td style="width: 40%;"><strong>Booking Reference:</strong></td>
+                                            <td><t t-esc="booking.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Court:</strong></td>
+                                            <td><t t-esc="booking.court_id.name"/> (<t t-esc="booking.court_type.title()"/>)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Date:</strong></td>
+                                            <td><t t-esc="booking.start_datetime.strftime('%A, %B %d, %Y')"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Time:</strong></td>
+                                            <td>
+                                                <t t-esc="booking.start_datetime.strftime('%H:%M')"/> -
+                                                <t t-esc="booking.end_datetime.strftime('%H:%M')"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Duration:</strong></td>
+                                            <td><t t-esc="booking.duration_hours"/> hours</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Number of Players:</strong></td>
+                                            <td><t t-esc="booking.number_of_players"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Total Price:</strong></td>
+                                            <td><h5 class="mb-0" style="font-weight: 700; color: #28a745;"><t t-esc="booking.price"/> €</h5></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <t t-if="booking.is_birthday_package">
+                                    <hr/>
+                                    <div class="alert alert-warning" role="alert">
+                                        <h5><strong>🎂 Birthday Package</strong></h5>
+                                        <p class="mb-1"><strong>Birthday Child:</strong> <t t-esc="booking.birthday_child_name"/></p>
+                                        <t t-if="booking.birthday_child_age">
+                                            <p class="mb-0"><strong>Age:</strong> <t t-esc="booking.birthday_child_age"/> years old</p>
+                                        </t>
+                                    </div>
+                                </t>
+
+                                <t t-if="booking.special_requests">
+                                    <hr/>
+                                    <h5 style="font-weight: 600;">Special Requests:</h5>
+                                    <p class="text-muted"><t t-esc="booking.special_requests"/></p>
+                                </t>
+
+                                <hr/>
+
+                                <!-- Action Buttons -->
+                                <div class="text-center mt-4">
+                                    <t t-if="booking.state == 'confirmed'">
+                                        <a t-attf-href="/booking/{{ booking.id }}/cancel"
+                                           class="btn btn-danger"
+                                           onclick="return confirm('Are you sure you want to cancel this booking?');">
+                                            <i class="fa fa-times"/> Cancel Booking
+                                        </a>
+                                    </t>
+
+                                    <t t-if="booking.invoice_id">
+                                        <a t-attf-href="/my/invoices/{{ booking.invoice_id.id }}"
+                                           class="btn btn-info">
+                                            <i class="fa fa-file-text-o"/> View Invoice
+                                        </a>
+                                    </t>
+
+                                    <a href="/my/bookings" class="btn btn-secondary">
+                                        <i class="fa fa-arrow-left"/> Back to My Bookings
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Important Information -->
+                        <div class="card shadow-sm mb-4" style="border-radius: 12px;">
+                            <div class="card-body">
+                                <h5 style="font-weight: 600;">📌 Important Information</h5>
+                                <ul class="mb-0">
+                                    <li>Please arrive 10 minutes before your booking time</li>
+                                    <li>Bring appropriate sports shoes</li>
+                                    <li>Check-in at the reception desk</li>
+                                    <li>Cancellations should be made at least 24 hours in advance</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="card shadow-sm" style="border-radius: 12px;">
+                            <div class="card-body">
+                                <h5 style="font-weight: 600;">📞 Contact Us</h5>
+                                <p class="mb-1"><strong>Soccer Center Bonn</strong></p>
+                                <p class="mb-1">Email: info@soccer-center-bonn.de</p>
+                                <p class="mb-0">Phone: +49 228 XXXXXX</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Add Bookings to Portal Homepage -->
+    <template id="portal_my_home_bookings" name="Portal My Home : booking entries" inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Bookings</t>
+                <t t-set="url" t-value="'/my/bookings'"/>
+                <t t-set="placeholder_count" t-value="'booking_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

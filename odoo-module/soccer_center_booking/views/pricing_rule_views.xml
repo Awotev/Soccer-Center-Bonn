@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pricing Rule Tree View -->
+    <record id="view_pricing_rule_tree" model="ir.ui.view">
+        <field name="name">soccer.pricing.rule.tree</field>
+        <field name="model">soccer.pricing.rule</field>
+        <field name="arch" type="xml">
+            <tree string="Pricing Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="court_type"/>
+                <field name="start_time" widget="float_time"/>
+                <field name="end_time" widget="float_time"/>
+                <field name="price_per_hour"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Pricing Rule Form View -->
+    <record id="view_pricing_rule_form" model="ir.ui.view">
+        <field name="name">soccer.pricing.rule.form</field>
+        <field name="model">soccer.pricing.rule</field>
+        <field name="arch" type="xml">
+            <form string="Pricing Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived"
+                            bg_color="bg-danger"
+                            attrs="{'invisible': [('active', '=', True)]}"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="e.g., Soccer Morning Rate"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="rule_info">
+                            <field name="court_type"/>
+                            <field name="price_per_hour"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group name="time_range">
+                            <field name="start_time" widget="float_time"/>
+                            <field name="end_time" widget="float_time"/>
+                        </group>
+                    </group>
+                    <separator string="Description"/>
+                    <field name="description"
+                           placeholder="Description of this pricing rule, when it applies, etc."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pricing Rule Search View -->
+    <record id="view_pricing_rule_search" model="ir.ui.view">
+        <field name="name">soccer.pricing.rule.search</field>
+        <field name="model">soccer.pricing.rule</field>
+        <field name="arch" type="xml">
+            <search string="Pricing Rules">
+                <field name="name"/>
+                <field name="court_type"/>
+                <separator/>
+                <filter name="filter_soccer" string="Soccer Courts"
+                        domain="[('court_type', '=', 'soccer')]"/>
+                <filter name="filter_beach" string="Beach Courts"
+                        domain="[('court_type', '=', 'beach')]"/>
+                <separator/>
+                <filter name="filter_active" string="Active"
+                        domain="[('active', '=', True)]"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_court_type" string="Court Type"
+                            context="{'group_by': 'court_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pricing Rule Kanban View -->
+    <record id="view_pricing_rule_kanban" model="ir.ui.view">
+        <field name="name">soccer.pricing.rule.kanban</field>
+        <field name="model">soccer.pricing.rule</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="court_type">
+                <field name="name"/>
+                <field name="court_type"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="price_per_hour"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <span class="badge badge-info">
+                                        <field name="court_type"/>
+                                    </span>
+                                    <br/>
+                                    <i class="fa fa-clock-o"/>
+                                    <field name="start_time" widget="float_time"/> -
+                                    <field name="end_time" widget="float_time"/>
+                                    <br/>
+                                    <i class="fa fa-money"/>
+                                    <strong><field name="price_per_hour"/> €/hour</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Pricing Rule Action -->
+    <record id="action_pricing_rule" model="ir.actions.act_window">
+        <field name="name">Pricing Rules</field>
+        <field name="res_model">soccer.pricing.rule</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first pricing rule!
+            </p>
+            <p>
+                Define time-based pricing rules for your courts. For example:
+                "Soccer Morning Rate: 10:00-14:00 = 22€/hour".
+            </p>
+        </field>
+    </record>
+
+</odoo>
