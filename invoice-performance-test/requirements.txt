@@ -1,0 +1,17 @@
+# Python Dependencies für Rechnungs-Performance-Test
+
+# PDF-Generierung (Standalone)
+reportlab>=4.0.0
+
+# MS SQL Server Anbindung (für zukünftige Datenbank-Integration)
+pyodbc>=5.0.0          # Windows (Microsoft ODBC Driver)
+pymssql>=2.2.0         # Linux/Mac Alternative
+
+# Excel-Support (falls Stammdaten als XLSX)
+openpyxl>=3.1.0
+
+# Performance-Monitoring
+psutil>=5.9.0
+
+# Fortschrittsbalken
+tqdm>=4.66.0
