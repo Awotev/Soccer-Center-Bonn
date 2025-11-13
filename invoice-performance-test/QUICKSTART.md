@@ -1,11 +1,51 @@
 # ⚡ Quick Start - Rechnungs-Performance-Test
 
 ## 🎯 Ziel
-Test: **Wie schnell können 10.000 PDF-Rechnungen erstellt werden?**
+Test: **Wie schnell können 10.000 Rechnungen erstellt werden?**
+
+**Zwei Modi:**
+- **Standalone:** PDF-Rechnungen (ohne Datenbank)
+- **Odoo:** Echte Rechnungen in Odoo (mit Kleinunternehmer-Support)
 
 ---
 
-## 🚀 Option 1: Automatischer Test (Empfohlen)
+## 🚀 Option A: Odoo-Test (Empfohlen für Production)
+
+### Quick Start (10 Rechnungen):
+
+```bash
+cd /home/user/Soccer-Center-Bonn/invoice-performance-test
+
+# 1-Click: Generiert Kunden + erstellt Rechnungen in Odoo
+./run_odoo_test.sh --quick \
+  --url http://localhost:8069 \
+  --db odoo_test \
+  --user admin \
+  --password admin
+```
+
+**Was passiert:**
+1. ✓ Generiert 100 Test-Kunden (70% normal, 30% Kleinunternehmer)
+2. ✓ Erstellt 10 Rechnungen in Odoo
+3. ✓ Kleinunternehmer = 0% MwSt + §19 UStG Hinweis
+4. ✓ Normale Kunden = 19% MwSt
+
+**Full-Test (10.000 Rechnungen):**
+```bash
+./run_odoo_test.sh --full \
+  --url http://localhost:8069 \
+  --db odoo_production \
+  --user admin \
+  --password admin
+```
+
+⚠️ Erstellt echte Rechnungen! Test-DB verwenden!
+
+**Siehe:** `RUN_ODOO_TEST.md` für Details
+
+---
+
+## 🚀 Option B: Standalone PDF-Test (Ohne Datenbank)
 
 ### Single-Command Test:
 
